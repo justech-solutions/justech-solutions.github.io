@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetTool for Engineers プライバシーポリシー / Privacy Policy</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; line-height: 1.7; max-width: 760px; margin: 0 auto; padding: 24px 16px; color: #1b1b1f; background: #fff; }
+  nav { text-align: right; font-size: .95rem; }
+  h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2em; border-bottom: 1px solid #ddd; padding-bottom: .2em; }
+  section + section { margin-top: 4em; border-top: 2px solid #ddd; padding-top: 1em; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; } th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f2f4f8; } code { background: #f2f4f8; padding: 0 4px; border-radius: 4px; }
+  @media (prefers-color-scheme: dark) { body { background: #121212; color: #e6e6e6; } th, code { background: #2a2d33; } th, td, h2, section + section { border-color: #444; } a { color: #8ab4f8; } }
+</style>
+</head>
+<body>
+<nav><a href="#ja">日本語</a> | <a href="#en">English</a></nav>
+<section id="ja" lang="ja">
+<h1>NetTool for Engineers プライバシーポリシー</h1>
+<p>最終更新日：2026 年 12 月 18 日</p>
+<p>JUSTECH SOLUTIONS（以下「開発者」）は、アプリ「NetTool for Engineers」（Android 版・Windows 版。以下「本アプリ」）における利用者の情報の取り扱いについて、以下のとおり定めます。</p>
+<h2>1. 収集する情報</h2>
+<p>本アプリは、利用者の個人情報を収集しません。開発者のサーバーへ情報を送信することもありません。</p>
+<ul>
+<li>アカウント登録はありません。</li>
+<li>広告、アクセス解析、クラッシュレポートなどの外部サービスは組み込んでいません。</li>
+<li>入力した IP アドレスやドメイン名などは、計算や診断のために端末内で使うだけで、開発者に送られることはありません。</li>
+</ul>
+<h2>2. 本アプリが行う通信</h2>
+<p>本アプリの診断機能は、利用者の操作に応じて、次の通信を端末から直接行います。</p>
+<table>
+<tr><th>機能</th><th>通信先</th><th>送られる内容</th></tr>
+<tr><td>ping / traceroute</td><td>利用者が指定した宛先（途中のルーターを含む）</td><td>ICMP エコー要求</td></tr>
+<tr><td>ポート確認</td><td>利用者が指定した宛先</td><td>TCP の接続要求</td></tr>
+<tr><td>スループット測定</td><td>利用者が指定した相手の端末（相手から受けるときは、自分の端末で TCP ポートを待ち受けます）</td><td>速さを測るための試験用のデータ</td></tr>
+<tr><td>DNS</td><td>利用者が指定した DNS サーバー、または端末に設定された DNS サーバー</td><td>利用者が入力したドメイン名などの問い合わせ</td></tr>
+<tr><td>グローバルアドレス</td><td>ipify（api.ipify.org / api6.ipify.org）</td><td>通常の HTTPS 通信（通信の性質上、端末のグローバル IP アドレスが相手に伝わります）</td></tr>
+</table>
+<p>グローバルアドレスの確認では、外部サービス ipify を利用しています。ipify における情報の取り扱いは、ipify のプライバシーポリシー（<a href="https://www.ipify.org/">https://www.ipify.org/</a> ）をご確認ください。</p>
+<p>これらの通信の結果は画面に表示するだけで、開発者に送信したり、端末に保存し続けたりすることはありません。</p>
+<h2>3. 端末の情報の利用</h2>
+<p>「グローバルアドレス」画面では、端末のネットワーク情報（接続の種類、IP アドレス、デフォルトゲートウェイ、DNS サーバー、MTU など）を読み取り、画面に表示します。Android 版は Android の機能を、Windows 版は Windows の機能（PowerShell のネットワーク設定の取得コマンドなど）を使います。これらの情報も外部には送信しません。</p>
+<p>「Wi-Fi 測定」「周りの Wi-Fi」画面では、接続中の Wi-Fi と周りのアクセスポイントの情報（SSID、BSSID、電波の強さ、チャネル、暗号化の種類など）を読み取り、画面に表示します。これらの情報も外部には送信せず、保存もしません。</p>
+<p>Android では、Wi-Fi の情報を読むために位置情報の権限が必要です（Android の仕様）。本アプリは位置情報の権限を求めますが、位置情報そのもの（緯度・経度など）は取得・利用しません。Windows 版は Windows の機能（netsh wlan）で Wi-Fi の情報を読むため、Windows の位置情報の設定がオンである必要があります。</p>
+<p>「パケットキャプチャ」画面（Windows 版のみ）では、利用者が始めたときだけ、PC を流れるパケットを Windows の機能（pktmon）、または利用者が別に入れた Wireshark（dumpcap・tshark）で取り込みます。pktmon を使うときは、Windows の管理者の確認（UAC）が出ます。取り込んだパケットは画面に表示し、利用者が選んだ保存先にファイルとして保存するだけで、開発者や外部に送ることはありません。保存したファイルには、通信相手のアドレスや、暗号化されていない通信の中身が入ることがあるので、取り扱いにご注意ください。</p>
+<p>Android 版が使う権限は次のとおりです（Windows 版は、インターネット接続と、Wi-Fi の情報を読むための位置情報を使います）。</p>
+<ul>
+<li>インターネット接続（<code>INTERNET</code>）：診断機能の通信のため</li>
+<li>ネットワーク状態の取得（<code>ACCESS_NETWORK_STATE</code>）：ネットワーク情報の表示と、DNS サーバーの既定値の取得のため</li>
+<li>Wi-Fi の状態の取得・変更（<code>ACCESS_WIFI_STATE</code>、<code>CHANGE_WIFI_STATE</code>）：接続中の Wi-Fi の表示と、周りの Wi-Fi を調べ直すため</li>
+<li>位置情報（<code>ACCESS_FINE_LOCATION</code>、<code>ACCESS_COARSE_LOCATION</code>）：Wi-Fi の名前や周りの Wi-Fi を読むため（Android の仕様で必要。位置情報そのものは使いません）</li>
+</ul>
+<p>また、表示する言語の設定（自動 / 日本語 / English）を端末内に保存します。</p>
+<h2>4. 子どもの利用について</h2>
+<p>本アプリはネットワーク技術者向けのツールであり、13 歳未満の子どもを対象としていません。</p>
+<h2>5. 本ポリシーの変更</h2>
+<p>本ポリシーを変更する場合は、このページで改訂内容と最終更新日をお知らせします。</p>
+<h2>6. お問い合わせ</h2>
+<p>本ポリシーに関するお問い合わせは、次のメールアドレスまでご連絡ください。</p>
+<p>justech.solutions.2026@gmail.com</p>
+</section>
+<section id="en" lang="en">
+<h1>NetTool for Engineers Privacy Policy</h1>
+<p>Last updated: December 18, 2026</p>
+<p>This privacy policy explains how JUSTECH SOLUTIONS ("the developer") handles information in the app "NetTool for Engineers" for Android and Windows ("the app").</p>
+<h2>1. Information we collect</h2>
+<p>The app does not collect any personal information. It never sends information to servers run by the developer.</p>
+<ul>
+<li>There are no accounts.</li>
+<li>The app contains no advertising, analytics or crash-reporting services.</li>
+<li>IP addresses, domain names and other values you enter are used only on your device for calculations and diagnostics, and are never sent to the developer.</li>
+</ul>
+<h2>2. Network connections made by the app</h2>
+<p>When you use a diagnostic tool, the app connects directly from your device as follows.</p>
+<table>
+<tr><th>Feature</th><th>Destination</th><th>What is sent</th></tr>
+<tr><td>ping / traceroute</td><td>The destination you specify (including routers along the path)</td><td>ICMP echo requests</td></tr>
+<tr><td>Port Check</td><td>The destination you specify</td><td>TCP connection requests</td></tr>
+<tr><td>Throughput Test</td><td>The device you specify (when receiving, the app listens on a TCP port on your device)</td><td>Test data used to measure speed</td></tr>
+<tr><td>DNS</td><td>The DNS server you specify, or the one configured on your device</td><td>Queries for the domain names you enter</td></tr>
+<tr><td>My Public IP</td><td>ipify (api.ipify.org / api6.ipify.org)</td><td>A normal HTTPS request (by the nature of the connection, your device's public IP address is visible to the service)</td></tr>
+</table>
+<p>My Public IP uses the external service ipify. For how ipify handles information, see ipify's privacy policy (<a href="https://www.ipify.org/">https://www.ipify.org/</a> ).</p>
+<p>The results of these connections are only shown on screen. They are not sent to the developer or stored on your device.</p>
+<h2>3. Use of device information</h2>
+<p>The "My Public IP" screen reads your device's network information (connection type, IP addresses, default gateway, DNS servers, MTU and so on) and shows it on screen. The Android version uses Android features; the Windows version uses Windows features (such as PowerShell commands that read network settings). This information is not sent anywhere.</p>
+<p>The "Wi-Fi Signal" and "Nearby Wi-Fi" screens read information about the connected Wi-Fi and nearby access points (SSID, BSSID, signal strength, channel, security type and so on) and show it on screen. This information is not sent anywhere or stored.</p>
+<p>On Android, reading Wi-Fi information requires location permission (an Android requirement). The app asks for location permission but never obtains or uses your location itself (such as latitude and longitude). The Windows version reads Wi-Fi information with a Windows feature (netsh wlan), which requires the Windows location setting to be on.</p>
+<p>The "Packet Capture" screen (Windows only) captures packets passing through your PC only when you start it, using a Windows feature (pktmon) or Wireshark (dumpcap and tshark) if you have installed it separately. Using pktmon shows a Windows administrator prompt (UAC). Captured packets are shown on screen and saved only as files in the folder you choose; they are never sent to the developer or anywhere else. Saved files may contain the addresses of the devices you communicated with and the contents of unencrypted traffic, so please handle them with care.</p>
+<p>The Android version uses the following permissions (the Windows version uses internet access and location, to read Wi-Fi information):</p>
+<ul>
+<li>Internet access (<code>INTERNET</code>): for the network connections of the diagnostic tools</li>
+<li>Network state (<code>ACCESS_NETWORK_STATE</code>): to show network information and find the default DNS server</li>
+<li>Wi-Fi state (<code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_STATE</code>): to show the connected Wi-Fi and rescan nearby networks</li>
+<li>Location (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>): to read Wi-Fi names and nearby networks (required by Android; your location itself is not used)</li>
+</ul>
+<p>The app also stores your language choice (Auto / Japanese / English) on your device.</p>
+<h2>4. Children</h2>
+<p>The app is a tool for network professionals and is not directed at children under 13.</p>
+<h2>5. Changes to this policy</h2>
+<p>If this policy changes, the update and the "Last updated" date will be shown on this page.</p>
+<h2>6. Contact</h2>
+<p>For questions about this policy, contact:</p>
+<p>justech.solutions.2026@gmail.com</p>
+</section>
+</body>
+</html>
