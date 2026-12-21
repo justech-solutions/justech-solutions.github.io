@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetTool for Engineers — subnet calculator, ping, iperf3 speed test, Wi-Fi analyzer</title>
+<meta name="description" content="Network tools for engineers, sysadmins and IT pros, in one app: subnet / IP calculator, ping, traceroute, DNS lookup, port check, iperf3-compatible speed test, Wi-Fi analyzer and packet capture. No ads, no account, no tracking.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NetTool for Engineers">
+<meta property="og:description" content="Subnet calculator, ping, traceroute, DNS, iperf3 speed test, Wi-Fi analyzer and packet capture in one app. No ads, no account, no tracking.">
+<meta property="og:url" content="https://justech-solutions.github.io/nettool/">
+<meta property="og:image" content="https://justech-solutions.github.io/nettool/images/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="images/icon-192.png">
+<style>
+  :root {
+    --brand: #1565c0; --brand-dark: #0d47a1; --on-brand: #ffffff;
+    --bg: #ffffff; --bg-soft: #f3f6fb; --text: #1b1b1f; --muted: #5a5f6b; --line: #dde3ec;
+    --mark-bg: #e3edfa; --mark-text: #0d47a1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121417; --bg-soft: #1b1f25; --text: #e7e9ee; --muted: #a3a9b5; --line: #2c323b;
+      --mark-bg: #1f3554; --mark-text: #b9d3f5;
+    }
+    a { color: #8ab4f8; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  header.hero { background: var(--brand); color: var(--on-brand); padding: 56px 0 64px; }
+  .hero .title { display: flex; align-items: center; gap: 18px; }
+  .hero .title img { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
+  .hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.2; margin: 0; }
+  .hero .lead { font-size: clamp(1.05rem, 2.4vw, 1.3rem); max-width: 760px; margin: 22px 0 8px; }
+  .hero .sub { opacity: .9; margin: 0 0 28px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 10px;
+         font-weight: 600; text-decoration: none; font-size: 1rem; }
+  .btn-store { background: #fff; color: var(--brand-dark); }
+  .btn-store:hover { background: #e8f0fb; }
+  .btn-soon { border: 2px dashed rgba(255,255,255,.6); color: rgba(255,255,255,.9); cursor: default; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .hero .shot { margin-top: 40px; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.25); outline: 1px solid rgba(255,255,255,.35); }
+
+  section { padding: 56px 0; }
+  section.soft { background: var(--bg-soft); }
+  h2 { font-size: 1.6rem; margin: 0 0 8px; }
+  .intro { color: var(--muted); margin: 0 0 28px; max-width: 760px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .gallery figure { margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .phones figure { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .features h3 { font-size: 1.05rem; letter-spacing: .04em; margin: 0 0 10px; color: var(--brand);
+                 border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+  @media (prefers-color-scheme: dark) { .features h3 { color: #8ab4f8; } }
+  .features ul { list-style: none; margin: 0; padding: 0; }
+  .features li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .features li b { display: block; }
+  .features li span { color: var(--muted); font-size: .93rem; }
+  .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .03em; padding: 1px 7px;
+         border-radius: 999px; background: var(--mark-bg); color: var(--mark-text); vertical-align: 2px; margin-left: 4px; }
+
+  .points { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .point { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .point b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+  .point span { color: var(--muted); font-size: .93rem; }
+
+  .notes { color: var(--muted); font-size: .9rem; }
+  .notes li { margin: 4px 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: .93rem; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 10px; }
+
+  @media (max-width: 860px) {
+    .features { grid-template-columns: 1fr; }
+    .points { grid-template-columns: repeat(2, 1fr); }
+    .phones { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    header.hero { padding: 36px 0 44px; }
+    .hero .title img { width: 56px; height: 56px; }
+    .gallery { grid-template-columns: 1fr; }
+    .points { grid-template-columns: 1fr; }
+    .btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="title">
+      <img src="images/icon-192.png" alt="" width="72" height="72">
+      <h1>NetTool for Engineers</h1>
+    </div>
+    <p class="lead">Network tools for engineers, sysadmins and IT pros, in one app: a subnet / IP calculator, ping, traceroute, DNS lookup, port check, an iperf3-compatible speed test, a Wi-Fi analyzer and packet capture.</p>
+    <p class="sub">No ads, no account, no tracking. The calculators work offline.</p>
+    <div class="buttons">
+      <a class="btn btn-store" href="https://apps.microsoft.com/detail/9NF2ZBLCS45Q">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M2 2h9.5v9.5H2z"/><path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00a4ef" d="M2 12.5h9.5V22H2z"/><path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z"/></svg>
+        Get it from Microsoft Store
+      </a>
+      <span class="btn btn-soon" aria-disabled="true">Android — coming soon to Google Play</span>
+    </div>
+    <div class="shot"><img src="images/win_1_overview.webp" width="1280" height="720" alt="NetTool for Engineers on Windows: the tool list and the subnet calculator"></div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>On Windows</h2>
+    <p class="intro">19 tools in one window. Results update as you type, and every value can be copied with a click.</p>
+    <div class="gallery">
+      <figure><a href="images/win_2_design.webp"><img loading="lazy" src="images/win_2_design.webp" width="1280" height="720" alt="VLSM planner and route summarization"></a></figure>
+      <figure><a href="images/win_3_diagnose.webp"><img loading="lazy" src="images/win_3_diagnose.webp" width="1280" height="720" alt="ping, traceroute and DNS lookup"></a></figure>
+      <figure><a href="images/win_4_network.webp"><img loading="lazy" src="images/win_4_network.webp" width="1280" height="720" alt="Wi-Fi signal and nearby Wi-Fi networks"></a></figure>
+      <figure><a href="images/win_5_capture.webp"><img loading="lazy" src="images/win_5_capture.webp" width="1280" height="720" alt="Packet capture with a live packet list"></a></figure>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2>What's inside</h2>
+    <p class="intro">Tools marked <span class="tag">Windows</span> are in the Windows version only. Everything else is in both versions.</p>
+    <div class="features">
+      <div>
+        <h3>CALCULATORS (OFFLINE)</h3>
+        <ul>
+          <li><b>Subnet Calculator</b><span>IPv4 and IPv6: network, mask, wildcard, broadcast, host range, binary</span></li>
+          <li><b>Mask Converter</b><span>/24 ⇔ 255.255.255.0 ⇔ 0.0.0.255</span></li>
+          <li><b>Subnet Splitter</b><span>Split a network into a given prefix length</span></li>
+          <li><b>VLSM Planner</b><span>Allocate subnets from required host counts</span></li>
+          <li><b>Route Summarization</b><span>Merge prefixes into the fewest possible</span></li>
+          <li><b>Overlap Check / Contains Check</b><span>Find overlapping prefixes, check membership</span></li>
+          <li><b>Range to CIDR</b><span>Turn a start–end range into CIDR blocks (handy for ACLs)</span></li>
+          <li><b>MAC Address Converter</b><span>Cisco format, EUI-64, IPv6 link-local</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>DIAGNOSTICS</h3>
+        <ul>
+          <li><b>ping</b><span>Packet loss and RTT; Don't Fragment for MTU tests</span></li>
+          <li><b>traceroute</b><span>The path and each hop's response time</span></li>
+          <li><b>Throughput Test</b><span>iperf3-compatible speed test between two devices: TCP / UDP, streams, CSV</span></li>
+          <li><b>Port Check</b><span>TCP ports OPEN / CLOSED, in parallel</span></li>
+          <li><b>DNS (dig-style)</b><span>A, AAAA, MX, NS, TXT, CNAME, SOA, PTR against any server</span></li>
+          <li><b>My Public IP</b><span>Public IPv4 / IPv6, gateway, DNS server, MTU</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>WI-FI &amp; CAPTURE</h3>
+        <ul>
+          <li><b>Wi-Fi Signal</b><span>dBm, channel, band, standard and link speed, with a live chart</span></li>
+          <li><b>Nearby Wi-Fi</b><span>Nearby access points and channel usage</span></li>
+          <li><b>Packet Capture <span class="tag">Windows</span></b><span>With Wireshark's dumpcap or the built-in pktmon; live packet list and capture filters</span></li>
+          <li><b>Routing Table Diff <span class="tag">Windows</span></b><span>Compare two <code>show ip route</code> outputs (VRF aware)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>On Android</h2>
+    <p class="intro">The same tools in your pocket, for site surveys and quick checks. Now in testing; coming soon to Google Play.</p>
+    <div class="phones">
+      <figure><a href="images/android_1_home.webp"><img loading="lazy" src="images/android_1_home.webp" width="540" height="960" alt="Android: the tool list"></a></figure>
+      <figure><a href="images/android_3_wifi.webp"><img loading="lazy" src="images/android_3_wifi.webp" width="540" height="960" alt="Android: Wi-Fi signal"></a></figure>
+      <figure><a href="images/android_4_wifi_scan.webp"><img loading="lazy" src="images/android_4_wifi_scan.webp" width="540" height="960" alt="Android: nearby Wi-Fi and channel usage"></a></figure>
+      <figure><a href="images/android_5_throughput.webp"><img loading="lazy" src="images/android_5_throughput.webp" width="540" height="960" alt="Android: throughput test"></a></figure>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2>Simple and private</h2>
+    <div class="points">
+      <div class="point"><b>No ads</b><span>Nothing gets in the way of your work.</span></div>
+      <div class="point"><b>No account</b><span>Install and start. No sign-up.</span></div>
+      <div class="point"><b>No tracking</b><span>No analytics in the app (or on this page).</span></div>
+      <div class="point"><b>One-time purchase</b><span>No subscription. English and Japanese.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <ul class="notes">
+      <li>Use ping, Port Check and the other diagnostic tools only on networks and devices you manage or have permission to test.</li>
+      <li>My Public IP uses an external service (ipify). See the privacy policy for details.</li>
+      <li>Reading Wi-Fi names and nearby networks needs location permission. The app does not use your location.</li>
+      <li>To capture with Wireshark, install Wireshark and Npcap separately. NetTool for Engineers is not an official Wireshark app. Wireshark is a registered trademark of the Wireshark Foundation.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://apps.microsoft.com/detail/9NF2ZBLCS45Q">Microsoft Store</a>
+      <a href="privacy-policy.html#en">Privacy policy</a>
+      <a href="mailto:justech.solutions.2026@gmail.com">Contact: justech.solutions.2026@gmail.com</a>
+      <a href="../">JUSTECH SOLUTIONS</a>
+    </div>
+    <div>© 2026 JUSTECH SOLUTIONS</div>
+  </div>
+</footer>
+
+</body>
+</html>
