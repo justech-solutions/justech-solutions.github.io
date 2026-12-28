@@ -4,7 +4,7 @@ JUSTECH SOLUTIONS のアプリのページです（GitHub Pages）。
 
 | ページ | URL |
 |---|---|
-| トップ（JUSTECH SOLUTIONS） | https://justech-solutions.github.io/ |
+| トップ：アプリの一覧（日本語・英語） | https://justech-solutions.github.io/ |
 | NetTool for Engineers 紹介ページ（英語） | https://justech-solutions.github.io/nettool/ |
 | NetTool for Engineers プライバシーポリシー | https://justech-solutions.github.io/nettool/privacy-policy.html |
 
@@ -15,3 +15,6 @@ JUSTECH SOLUTIONS のアプリのページです（GitHub Pages）。
 画像（`nettool/images/`）は NetTool のリポジトリの `store/microsoft/graphics/en/`（Windows）と
 `store/graphics/en/phone/`（Android）から、幅 1280 / 540 に縮めて WebP にしたものです。
 Google Play で公開したら、「Android — coming soon」の所を Play へのボタンに替えます。
+
+トップの `index.html` はアプリの一覧です。公開したアプリを足すときは、`<article class="app">` を 1 つ写して書き換えます。
+日本語と英語の文は `class="ja"` と `class="en"` で両方書きます。画像は `images/` に置きます（スクリーンショットは 1280 x 720 の WebP）。
