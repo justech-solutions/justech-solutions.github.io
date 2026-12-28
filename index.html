@@ -15,10 +15,11 @@
 <script>
   // 表示する言語：?lang= → 前に選んだもの → ブラウザーの言語 の順に決める
   (function () {
-    var lang = new URLSearchParams(location.search).get('lang');
+    var asked = new URLSearchParams(location.search).get('lang'), lang = asked;
     try { lang = lang || localStorage.getItem('lang'); } catch (e) {}
     if (lang !== 'ja' && lang !== 'en') lang = /^ja/i.test(navigator.language) ? 'ja' : 'en';
     document.documentElement.lang = lang;
+    if (lang === asked) try { localStorage.setItem('lang', lang); } catch (e) {}
   })();
 </script>
 <style>
@@ -112,7 +113,8 @@
 
       <!-- アプリを足すときは、article を 1 つ写して書き換える -->
       <article class="app">
-        <img class="shot" src="nettool/images/win_1_overview.webp" width="1280" height="720" alt="">
+        <img class="shot ja" src="nettool/images/ja/win_1_overview.webp" width="1280" height="720" alt="">
+        <img class="shot en" src="nettool/images/win_1_overview.webp" width="1280" height="720" alt="">
         <div class="body">
           <div class="name">
             <img src="nettool/images/icon-192.png" width="52" height="52" alt="">
@@ -129,7 +131,7 @@
           </p>
           <div class="links">
             <a class="btn" href="https://apps.microsoft.com/detail/9NF2ZBLCS45Q">Microsoft Store</a>
-            <a href="nettool/"><span class="ja">くわしく見る（英語）</span><span class="en">Learn more</span></a>
+            <a href="nettool/"><span class="ja">くわしく見る</span><span class="en">Learn more</span></a>
           </div>
         </div>
       </article>

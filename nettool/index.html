@@ -12,6 +12,21 @@
 <meta property="og:image" content="https://justech-solutions.github.io/nettool/images/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/icon-192.png">
+<script>
+  // 表示する言語：?lang= → 前に選んだもの → ブラウザーの言語 の順に決める（トップページと同じ）
+  var TITLES = { en: document.title, ja: 'NetTool for Engineers — サブネット計算・ping・iperf3 速度測定・Wi-Fi 解析' };
+  function setLang(lang, save) {
+    document.documentElement.lang = lang;
+    document.title = TITLES[lang];
+    if (save) try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  (function () {
+    var asked = new URLSearchParams(location.search).get('lang'), lang = asked;
+    try { lang = lang || localStorage.getItem('lang'); } catch (e) {}
+    if (lang !== 'ja' && lang !== 'en') lang = /^ja/i.test(navigator.language) ? 'ja' : 'en';
+    setLang(lang, lang === asked);
+  })();
+</script>
 <style>
   :root {
     --brand: #1565c0; --brand-dark: #0d47a1; --on-brand: #ffffff;
@@ -28,11 +43,20 @@
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65;
-         font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+         font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   img { max-width: 100%; height: auto; display: block; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-  header.hero { background: var(--brand); color: var(--on-brand); padding: 56px 0 64px; }
+  /* 選んだ言語の文だけを出す */
+  html[lang="ja"] .en, html[lang="en"] .ja { display: none !important; }
+
+  .bar { display: flex; justify-content: flex-end; margin-bottom: 16px; }
+  .bar button { font: inherit; font-size: .9rem; color: #fff; background: transparent; cursor: pointer;
+                border: 1px solid rgba(255,255,255,.6); border-radius: 8px; padding: 8px 14px; }
+  .bar button:hover { background: rgba(255,255,255,.14); }
+  :focus-visible { outline: 3px solid #ffb900; outline-offset: 2px; }
+
+  header.hero { background: var(--brand); color: var(--on-brand); padding: 20px 0 64px; }
   .hero .title { display: flex; align-items: center; gap: 18px; }
   .hero .title img { width: 72px; height: 72px; border-radius: 16px; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
   .hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); line-height: 1.2; margin: 0; }
@@ -64,14 +88,14 @@
   .features ul { list-style: none; margin: 0; padding: 0; }
   .features li { padding: 7px 0; border-bottom: 1px solid var(--line); }
   .features li b { display: block; }
-  .features li span { color: var(--muted); font-size: .93rem; }
+  .features li > span { color: var(--muted); font-size: .93rem; }
   .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .03em; padding: 1px 7px;
          border-radius: 999px; background: var(--mark-bg); color: var(--mark-text); vertical-align: 2px; margin-left: 4px; }
 
   .points { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
   .point { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
   .point b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
-  .point span { color: var(--muted); font-size: .93rem; }
+  .point > span { color: var(--muted); font-size: .93rem; }
 
   .notes { color: var(--muted); font-size: .9rem; }
   .notes li { margin: 4px 0; }
@@ -86,7 +110,7 @@
   }
   @media (max-width: 560px) {
     .wrap { padding: 0 16px; }
-    header.hero { padding: 36px 0 44px; }
+    header.hero { padding: 16px 0 44px; }
     .hero .title img { width: 56px; height: 56px; }
     .gallery { grid-template-columns: 1fr; }
     .points { grid-template-columns: 1fr; }
@@ -98,73 +122,78 @@
 
 <header class="hero">
   <div class="wrap">
+    <div class="bar"><button type="button" id="lang"><span class="ja" lang="en">English</span><span class="en" lang="ja">日本語</span></button></div>
     <div class="title">
       <img src="images/icon-192.png" alt="" width="72" height="72">
       <h1>NetTool for Engineers</h1>
     </div>
-    <p class="lead">Network tools for engineers, sysadmins and IT pros, in one app: a subnet / IP calculator, ping, traceroute, DNS lookup, port check, an iperf3-compatible speed test, a Wi-Fi analyzer and packet capture.</p>
-    <p class="sub">No ads, no account, no tracking. The calculators work offline.</p>
+    <p class="lead"><span class="ja">ネットワークエンジニアの日々の作業で使う計算と診断を、ひとつにまとめたアプリです。サブネット計算、ping、traceroute、DNS、ポート確認、iperf3 互換の速度測定、Wi-Fi 測定、パケットキャプチャが使えます。</span><span class="en">Network tools for engineers, sysadmins and IT pros, in one app: a subnet / IP calculator, ping, traceroute, DNS lookup, port check, an iperf3-compatible speed test, a Wi-Fi analyzer and packet capture.</span></p>
+    <p class="sub"><span class="ja">広告なし、アカウント不要、利用状況の収集もしません。計算系のツールはオフラインでも使えます。</span><span class="en">No ads, no account, no tracking. The calculators work offline.</span></p>
     <div class="buttons">
       <a class="btn btn-store" href="https://apps.microsoft.com/detail/9NF2ZBLCS45Q">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f25022" d="M2 2h9.5v9.5H2z"/><path fill="#7fba00" d="M12.5 2H22v9.5h-9.5z"/><path fill="#00a4ef" d="M2 12.5h9.5V22H2z"/><path fill="#ffb900" d="M12.5 12.5H22V22h-9.5z"/></svg>
-        Get it from Microsoft Store
+        <span class="ja">Microsoft Store で入手</span><span class="en">Get it from Microsoft Store</span>
       </a>
-      <span class="btn btn-soon" aria-disabled="true">Android — coming soon to Google Play</span>
+      <span class="btn btn-soon" aria-disabled="true"><span class="ja">Android 版は Google Play で公開準備中</span><span class="en">Android — coming soon to Google Play</span></span>
     </div>
-    <div class="shot"><img src="images/win_1_overview.webp" width="1280" height="720" alt="NetTool for Engineers on Windows: the tool list and the subnet calculator"></div>
+    <div class="shot"><img class="ja" loading="lazy" src="images/ja/win_1_overview.webp" width="1280" height="720" alt="Windows 版：ツールの一覧とサブネット計算"><img class="en" loading="lazy" src="images/win_1_overview.webp" width="1280" height="720" alt="NetTool for Engineers on Windows: the tool list and the subnet calculator"></div>
   </div>
 </header>
 
 <main>
 <section>
   <div class="wrap">
-    <h2>On Windows</h2>
-    <p class="intro">19 tools in one window. Results update as you type, and every value can be copied with a click.</p>
+    <h2><span class="ja">Windows 版</span><span class="en">On Windows</span></h2>
+    <p class="intro"><span class="ja">19 のツールをひとつの画面に。入力したそばから結果が出て、行をクリックすれば値をコピーできます。</span><span class="en">19 tools in one window. Results update as you type, and every value can be copied with a click.</span></p>
     <div class="gallery">
-      <figure><a href="images/win_2_design.webp"><img loading="lazy" src="images/win_2_design.webp" width="1280" height="720" alt="VLSM planner and route summarization"></a></figure>
-      <figure><a href="images/win_3_diagnose.webp"><img loading="lazy" src="images/win_3_diagnose.webp" width="1280" height="720" alt="ping, traceroute and DNS lookup"></a></figure>
-      <figure><a href="images/win_4_network.webp"><img loading="lazy" src="images/win_4_network.webp" width="1280" height="720" alt="Wi-Fi signal and nearby Wi-Fi networks"></a></figure>
-      <figure><a href="images/win_5_capture.webp"><img loading="lazy" src="images/win_5_capture.webp" width="1280" height="720" alt="Packet capture with a live packet list"></a></figure>
+      <figure class="ja"><a href="images/ja/win_2_design.webp"><img loading="lazy" src="images/ja/win_2_design.webp" width="1280" height="720" alt="VLSM 設計と DNS"></a></figure>
+      <figure class="en"><a href="images/win_2_design.webp"><img loading="lazy" src="images/win_2_design.webp" width="1280" height="720" alt="VLSM planner and route summarization"></a></figure>
+      <figure class="ja"><a href="images/ja/win_3_diagnose.webp"><img loading="lazy" src="images/ja/win_3_diagnose.webp" width="1280" height="720" alt="ping と traceroute"></a></figure>
+      <figure class="en"><a href="images/win_3_diagnose.webp"><img loading="lazy" src="images/win_3_diagnose.webp" width="1280" height="720" alt="ping, traceroute and DNS lookup"></a></figure>
+      <figure class="ja"><a href="images/ja/win_4_network.webp"><img loading="lazy" src="images/ja/win_4_network.webp" width="1280" height="720" alt="ポート確認とグローバルアドレス"></a></figure>
+      <figure class="en"><a href="images/win_4_network.webp"><img loading="lazy" src="images/win_4_network.webp" width="1280" height="720" alt="Wi-Fi signal and nearby Wi-Fi networks"></a></figure>
+      <figure class="ja"><a href="images/ja/win_5_capture.webp"><img loading="lazy" src="images/ja/win_5_capture.webp" width="1280" height="720" alt="取りながら一覧で見られるパケットキャプチャ"></a></figure>
+      <figure class="en"><a href="images/win_5_capture.webp"><img loading="lazy" src="images/win_5_capture.webp" width="1280" height="720" alt="Packet capture with a live packet list"></a></figure>
     </div>
   </div>
 </section>
 
 <section class="soft">
   <div class="wrap">
-    <h2>What's inside</h2>
-    <p class="intro">Tools marked <span class="tag">Windows</span> are in the Windows version only. Everything else is in both versions.</p>
+    <h2><span class="ja">使えるツール</span><span class="en">What's inside</span></h2>
+    <p class="intro"><span class="ja"><span class="tag">Windows</span> の印があるツールは Windows 版だけで使えます。それ以外は両方の版にあります。</span><span class="en">Tools marked <span class="tag">Windows</span> are in the Windows version only. Everything else is in both versions.</span></p>
     <div class="features">
       <div>
-        <h3>CALCULATORS (OFFLINE)</h3>
+        <h3><span class="ja">計算系（オフライン）</span><span class="en">CALCULATORS (OFFLINE)</span></h3>
         <ul>
-          <li><b>Subnet Calculator</b><span>IPv4 and IPv6: network, mask, wildcard, broadcast, host range, binary</span></li>
-          <li><b>Mask Converter</b><span>/24 ⇔ 255.255.255.0 ⇔ 0.0.0.255</span></li>
-          <li><b>Subnet Splitter</b><span>Split a network into a given prefix length</span></li>
-          <li><b>VLSM Planner</b><span>Allocate subnets from required host counts</span></li>
-          <li><b>Route Summarization</b><span>Merge prefixes into the fewest possible</span></li>
-          <li><b>Overlap Check / Contains Check</b><span>Find overlapping prefixes, check membership</span></li>
-          <li><b>Range to CIDR</b><span>Turn a start–end range into CIDR blocks (handy for ACLs)</span></li>
-          <li><b>MAC Address Converter</b><span>Cisco format, EUI-64, IPv6 link-local</span></li>
+          <li><b><span class="ja">サブネット計算</span><span class="en">Subnet Calculator</span></b><span><span class="ja">IPv4 / IPv6 対応。マスク、ワイルドカード、ブロードキャスト、ホスト範囲、2 進表記を一度に表示</span><span class="en">IPv4 and IPv6: network, mask, wildcard, broadcast, host range, binary</span></span></li>
+          <li><b><span class="ja">マスク変換</span><span class="en">Mask Converter</span></b><span>/24 ⇔ 255.255.255.0 ⇔ 0.0.0.255</span></li>
+          <li><b><span class="ja">サブネット分割</span><span class="en">Subnet Splitter</span></b><span><span class="ja">ネットワークを指定したプレフィックス長で分割</span><span class="en">Split a network into a given prefix length</span></span></li>
+          <li><b><span class="ja">VLSM 設計</span><span class="en">VLSM Planner</span></b><span><span class="ja">必要なホスト数を並べるだけで、大きい順に割り当て</span><span class="en">Allocate subnets from required host counts</span></span></li>
+          <li><b><span class="ja">経路集約</span><span class="en">Route Summarization</span></b><span><span class="ja">重複・隣接するプレフィックスを最小の数にまとめる</span><span class="en">Merge prefixes into the fewest possible</span></span></li>
+          <li><b><span class="ja">重複チェック・含まれ判定</span><span class="en">Overlap Check / Contains Check</span></b><span><span class="ja">プレフィックスの重なりや、ネットワークに含まれるかを判定</span><span class="en">Find overlapping prefixes, check membership</span></span></li>
+          <li><b><span class="ja">範囲 → CIDR</span><span class="en">Range to CIDR</span></b><span><span class="ja">開始〜終了アドレスを最小の CIDR に変換（ACL 作成に便利）</span><span class="en">Turn a start–end range into CIDR blocks (handy for ACLs)</span></span></li>
+          <li><b><span class="ja">MAC アドレス変換</span><span class="en">MAC Address Converter</span></b><span><span class="ja">Cisco 形式、EUI-64、IPv6 リンクローカル</span><span class="en">Cisco format, EUI-64, IPv6 link-local</span></span></li>
         </ul>
       </div>
       <div>
-        <h3>DIAGNOSTICS</h3>
+        <h3><span class="ja">診断系</span><span class="en">DIAGNOSTICS</span></h3>
         <ul>
-          <li><b>ping</b><span>Packet loss and RTT; Don't Fragment for MTU tests</span></li>
-          <li><b>traceroute</b><span>The path and each hop's response time</span></li>
-          <li><b>Throughput Test</b><span>iperf3-compatible speed test between two devices: TCP / UDP, streams, CSV</span></li>
-          <li><b>Port Check</b><span>TCP ports OPEN / CLOSED, in parallel</span></li>
-          <li><b>DNS (dig-style)</b><span>A, AAAA, MX, NS, TXT, CNAME, SOA, PTR against any server</span></li>
-          <li><b>My Public IP</b><span>Public IPv4 / IPv6, gateway, DNS server, MTU</span></li>
+          <li><b>ping</b><span><span class="ja">ロス率と RTT をまとめて表示。分割禁止（DF）で MTU も確認できます</span><span class="en">Packet loss and RTT; Don't Fragment for MTU tests</span></span></li>
+          <li><b>traceroute</b><span><span class="ja">宛先までの経路と、各ルーターの応答時間</span><span class="en">The path and each hop's response time</span></span></li>
+          <li><b><span class="ja">スループット測定</span><span class="en">Throughput Test</span></b><span><span class="ja">2 台の間の速さを測定。iperf3 互換、TCP / UDP、同時接続数の指定、CSV 保存に対応</span><span class="en">iperf3-compatible speed test between two devices: TCP / UDP, streams, CSV</span></span></li>
+          <li><b><span class="ja">ポート確認</span><span class="en">Port Check</span></b><span><span class="ja">TCP ポートの OPEN / CLOSED を並列で調査</span><span class="en">TCP ports OPEN / CLOSED, in parallel</span></span></li>
+          <li><b><span class="ja">DNS（dig 風）</span><span class="en">DNS (dig-style)</span></b><span><span class="ja">A、AAAA、MX、NS、TXT、CNAME、SOA、PTR を、指定したサーバーに問い合わせ</span><span class="en">A, AAAA, MX, NS, TXT, CNAME, SOA, PTR against any server</span></span></li>
+          <li><b><span class="ja">グローバルアドレス</span><span class="en">My Public IP</span></b><span><span class="ja">グローバル IPv4 / IPv6、ゲートウェイ、DNS サーバー、MTU</span><span class="en">Public IPv4 / IPv6, gateway, DNS server, MTU</span></span></li>
         </ul>
       </div>
       <div>
-        <h3>WI-FI &amp; CAPTURE</h3>
+        <h3><span class="ja">Wi-Fi・キャプチャ</span><span class="en">WI-FI &amp; CAPTURE</span></h3>
         <ul>
-          <li><b>Wi-Fi Signal</b><span>dBm, channel, band, standard and link speed, with a live chart</span></li>
-          <li><b>Nearby Wi-Fi</b><span>Nearby access points and channel usage</span></li>
-          <li><b>Packet Capture <span class="tag">Windows</span></b><span>With Wireshark's dumpcap or the built-in pktmon; live packet list and capture filters</span></li>
-          <li><b>Routing Table Diff <span class="tag">Windows</span></b><span>Compare two <code>show ip route</code> outputs (VRF aware)</span></li>
+          <li><b><span class="ja">Wi-Fi 測定</span><span class="en">Wi-Fi Signal</span></b><span><span class="ja">電波の強さ（dBm）、チャネル、周波数帯、規格、通信速度をグラフ付きで表示</span><span class="en">dBm, channel, band, standard and link speed, with a live chart</span></span></li>
+          <li><b><span class="ja">周りの Wi-Fi</span><span class="en">Nearby Wi-Fi</span></b><span><span class="ja">近くのアクセスポイントと、チャネルの混み具合</span><span class="en">Nearby access points and channel usage</span></span></li>
+          <li><b><span class="ja">パケットキャプチャ</span><span class="en">Packet Capture</span> <span class="tag">Windows</span></b><span><span class="ja">Wireshark の dumpcap か Windows 標準の pktmon で取り、取りながら一覧で見られます。絞り込みにも対応</span><span class="en">With Wireshark's dumpcap or the built-in pktmon; live packet list and capture filters</span></span></li>
+          <li><b><span class="ja">経路表の比較</span><span class="en">Routing Table Diff</span> <span class="tag">Windows</span></b><span><span class="ja">2 つの <code>show ip route</code> の出力を比べて違いを表示（VRF 対応）</span><span class="en">Compare two <code>show ip route</code> outputs (VRF aware)</span></span></li>
         </ul>
       </div>
     </div>
@@ -173,25 +202,29 @@
 
 <section>
   <div class="wrap">
-    <h2>On Android</h2>
-    <p class="intro">The same tools in your pocket, for site surveys and quick checks. Now in testing; coming soon to Google Play.</p>
+    <h2><span class="ja">Android 版</span><span class="en">On Android</span></h2>
+    <p class="intro"><span class="ja">同じツールをスマホでも。現地調査や、その場での確認に使えます。いまはテスト中で、Google Play で公開する準備をしています。</span><span class="en">The same tools in your pocket, for site surveys and quick checks. Now in testing; coming soon to Google Play.</span></p>
     <div class="phones">
-      <figure><a href="images/android_1_home.webp"><img loading="lazy" src="images/android_1_home.webp" width="540" height="960" alt="Android: the tool list"></a></figure>
-      <figure><a href="images/android_3_wifi.webp"><img loading="lazy" src="images/android_3_wifi.webp" width="540" height="960" alt="Android: Wi-Fi signal"></a></figure>
-      <figure><a href="images/android_4_wifi_scan.webp"><img loading="lazy" src="images/android_4_wifi_scan.webp" width="540" height="960" alt="Android: nearby Wi-Fi and channel usage"></a></figure>
-      <figure><a href="images/android_5_throughput.webp"><img loading="lazy" src="images/android_5_throughput.webp" width="540" height="960" alt="Android: throughput test"></a></figure>
+      <figure class="ja"><a href="images/ja/android_1_home.webp"><img loading="lazy" src="images/ja/android_1_home.webp" width="540" height="960" alt="Android 版：ツールの一覧"></a></figure>
+      <figure class="en"><a href="images/android_1_home.webp"><img loading="lazy" src="images/android_1_home.webp" width="540" height="960" alt="Android: the tool list"></a></figure>
+      <figure class="ja"><a href="images/ja/android_3_wifi.webp"><img loading="lazy" src="images/ja/android_3_wifi.webp" width="540" height="960" alt="Android 版：Wi-Fi 測定"></a></figure>
+      <figure class="en"><a href="images/android_3_wifi.webp"><img loading="lazy" src="images/android_3_wifi.webp" width="540" height="960" alt="Android: Wi-Fi signal"></a></figure>
+      <figure class="ja"><a href="images/ja/android_4_wifi_scan.webp"><img loading="lazy" src="images/ja/android_4_wifi_scan.webp" width="540" height="960" alt="Android 版：周りの Wi-Fi とチャネルの混み具合"></a></figure>
+      <figure class="en"><a href="images/android_4_wifi_scan.webp"><img loading="lazy" src="images/android_4_wifi_scan.webp" width="540" height="960" alt="Android: nearby Wi-Fi and channel usage"></a></figure>
+      <figure class="ja"><a href="images/ja/android_5_throughput.webp"><img loading="lazy" src="images/ja/android_5_throughput.webp" width="540" height="960" alt="Android 版：スループット測定"></a></figure>
+      <figure class="en"><a href="images/android_5_throughput.webp"><img loading="lazy" src="images/android_5_throughput.webp" width="540" height="960" alt="Android: throughput test"></a></figure>
     </div>
   </div>
 </section>
 
 <section class="soft">
   <div class="wrap">
-    <h2>Simple and private</h2>
+    <h2><span class="ja">シンプルで安心</span><span class="en">Simple and private</span></h2>
     <div class="points">
-      <div class="point"><b>No ads</b><span>Nothing gets in the way of your work.</span></div>
-      <div class="point"><b>No account</b><span>Install and start. No sign-up.</span></div>
-      <div class="point"><b>No tracking</b><span>No analytics in the app (or on this page).</span></div>
-      <div class="point"><b>One-time purchase</b><span>No subscription. English and Japanese.</span></div>
+      <div class="point"><b><span class="ja">広告なし</span><span class="en">No ads</span></b><span><span class="ja">作業のじゃまをしません。</span><span class="en">Nothing gets in the way of your work.</span></span></div>
+      <div class="point"><b><span class="ja">アカウント不要</span><span class="en">No account</span></b><span><span class="ja">入れたらすぐに使えます。登録はいりません。</span><span class="en">Install and start. No sign-up.</span></span></div>
+      <div class="point"><b><span class="ja">収集なし</span><span class="en">No tracking</span></b><span><span class="ja">アプリでもこのページでも、利用状況を集めません。</span><span class="en">No analytics in the app (or on this page).</span></span></div>
+      <div class="point"><b><span class="ja">買い切り</span><span class="en">One-time purchase</span></b><span><span class="ja">月額料金はかかりません。日本語と英語に対応しています。</span><span class="en">No subscription. English and Japanese.</span></span></div>
     </div>
   </div>
 </section>
@@ -199,10 +232,10 @@
 <section>
   <div class="wrap">
     <ul class="notes">
-      <li>Use ping, Port Check and the other diagnostic tools only on networks and devices you manage or have permission to test.</li>
-      <li>My Public IP uses an external service (ipify). See the privacy policy for details.</li>
-      <li>Reading Wi-Fi names and nearby networks needs location permission. The app does not use your location.</li>
-      <li>To capture with Wireshark, install Wireshark and Npcap separately. NetTool for Engineers is not an official Wireshark app. Wireshark is a registered trademark of the Wireshark Foundation.</li>
+      <li><span class="ja">ping やポート確認などの診断ツールは、ご自身が管理するネットワーク・機器、または許可を得た対象に対してお使いください。</span><span class="en">Use ping, Port Check and the other diagnostic tools only on networks and devices you manage or have permission to test.</span></li>
+      <li><span class="ja">グローバルアドレスの確認には、外部サービス（ipify）を利用します。詳しくはプライバシーポリシーをご覧ください。</span><span class="en">My Public IP uses an external service (ipify). See the privacy policy for details.</span></li>
+      <li><span class="ja">Wi-Fi の名前や周りの Wi-Fi を読むために、位置情報の許可が必要です。位置情報そのものは利用しません。</span><span class="en">Reading Wi-Fi names and nearby networks needs location permission. The app does not use your location.</span></li>
+      <li><span class="ja">Wireshark で取るには、Wireshark と Npcap を別に入れてください。NetTool for Engineers は Wireshark の公式アプリではありません。Wireshark は Wireshark Foundation の登録商標です。</span><span class="en">To capture with Wireshark, install Wireshark and Npcap separately. NetTool for Engineers is not an official Wireshark app. Wireshark is a registered trademark of the Wireshark Foundation.</span></li>
     </ul>
   </div>
 </section>
@@ -212,13 +245,19 @@
   <div class="wrap">
     <div class="links">
       <a href="https://apps.microsoft.com/detail/9NF2ZBLCS45Q">Microsoft Store</a>
-      <a href="privacy-policy.html#en">Privacy policy</a>
-      <a href="mailto:justech.solutions.2026@gmail.com">Contact: justech.solutions.2026@gmail.com</a>
+      <a class="ja" href="privacy-policy.html#ja">プライバシーポリシー</a>
+      <a class="en" href="privacy-policy.html#en">Privacy policy</a>
+      <a href="mailto:justech.solutions.2026@gmail.com"><span class="ja">お問い合わせ: </span><span class="en">Contact: </span>justech.solutions.2026@gmail.com</a>
       <a href="../">JUSTECH SOLUTIONS</a>
     </div>
     <div>© 2026 JUSTECH SOLUTIONS</div>
   </div>
 </footer>
 
+<script>
+  document.getElementById('lang').addEventListener('click', function () {
+    setLang(document.documentElement.lang === 'ja' ? 'en' : 'ja', true);
+  });
+</script>
 </body>
 </html>
